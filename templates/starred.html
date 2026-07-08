@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Starred — Mini Gmail</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="flash-container" class="flash-container">
+{% for msg in get_flashed_messages() %}
+<div class="flash">{{ msg }}</div>
+{% endfor %}
+</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <div class="sidebar-logo">📧 <span>Mini Gmail</span></div>
+    <a href="/inbox">📥 Inbox</a>
+    <a href="/starred" class="active">⭐ Starred</a>
+    <a href="/send">✉️ Compose</a>
+    <a href="/sent">📤 Sent</a>
+    <div class="sidebar-section">Account</div>
+    <a href="/profile">👤 Profile</a>
+    <a href="/logout">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <span class="title">⭐ Starred</span>
+      </div>
+      <a href="/profile" class="user-chip">
+        <div class="user-avatar">{{ user[0]|upper }}</div>
+        {{ user }}
+      </a>
+    </div>
+
+    {% if mails %}
+    <div class="mail-list">
+    {% for mail in mails %}
+    <div class="mail-card">
+      <a href="/mail/{{ mail['id'] }}" class="mail-link">
+        <div class="mail-top">
+          <div class="mail-avatar">
+            {% if mail['sender'] == user %}
+              {{ mail['receiver'][0]|upper }}
+            {% else %}
+              {{ mail['sender'][0]|upper }}
+            {% endif %}
+          </div>
+          <span class="mail-sender">
+            {% if mail['sender'] == user %}To: {{ mail['receiver'] }}
+            {% else %}From: {{ mail['sender'] }}{% endif %}
+          </span>
+          <span class="mail-time" data-time="{{ mail['time'] }}">{{ mail['time'] }}</span>
+        </div>
+        <div class="mail-subject">{{ mail['subject'] or 'No Subject' }}</div>
+        <div class="mail-preview">{{ mail['message'][:80] }}...</div>
+      </a>
+      <div class="mail-actions">
+        <a href="/star/{{ mail['id'] }}" class="star-on">⭐</a>
+        <a href="/delete/{{ mail['id'] }}" class="delete" onclick="return confirm('Delete?')">🗑</a>
+      </div>
+    </div>
+    {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">⭐</div>
+      <p>No starred mails yet</p>
+      <small>Star something important from your inbox</small>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<button id="theme-toggle" class="theme-toggle">☀️</button>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

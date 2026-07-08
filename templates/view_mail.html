@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Mail — Mini Gmail</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="flash-container" class="flash-container">
+{% for msg in get_flashed_messages() %}
+<div class="flash">{{ msg }}</div>
+{% endfor %}
+</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <div class="sidebar-logo">📧 <span>Mini Gmail</span></div>
+    <a href="/inbox">📥 Inbox</a>
+    <a href="/starred">⭐ Starred</a>
+    <a href="/send">✉️ Compose</a>
+    <a href="/sent">📤 Sent</a>
+    <div class="sidebar-section">Account</div>
+    <a href="/profile">👤 Profile</a>
+    <a href="/logout">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <a href="/inbox" class="btn btn-ghost btn-sm">← Back</a>
+        <span class="title" style="font-size:18px;">💬 Conversation</span>
+      </div>
+      <a href="/profile" class="user-chip">
+        <div class="user-avatar">{{ user[0]|upper }}</div>
+        {{ user }}
+      </a>
+    </div>
+
+    <!-- Subject header -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="mail-subject-header">
+        {{ mail['subject'] or 'No Subject' }}
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-faint);">
+        <span>{{ thread_mails|length }} message{% if thread_mails|length != 1 %}s{% endif %} in thread</span>
+        <a href="/star/{{ mail['id'] }}" style="text-decoration:none;font-size:16px;">
+          {% if mail['starred']==1 %}⭐{% else %}☆{% endif %}
+        </a>
+        <a href="/delete/{{ mail['id'] }}" style="text-decoration:none;font-size:14px;color:var(--text-faint);"
+           onclick="return confirm('Delete?')">🗑</a>
+      </div>
+    </div>
+
+    <!-- Thread -->
+    <div class="thread-view" id="thread-container">
+    {% for m in thread_mails %}
+
+    {% set is_mine = (m['sender'] == user) %}
+    <div class="thread-bubble {% if is_mine %}mine{% endif %}">
+
+      <div class="thread-meta">
+        <div class="thread-avatar">
+          {% if is_mine %}Y{% else %}{{ m['sender'][0]|upper }}{% endif %}
+        </div>
+        <span class="thread-sender">
+          {% if is_mine %}You{% else %}{{ m['sender'] }}{% endif %}
+        </span>
+        {% if not is_mine %}
+        <span style="font-size:11px;color:var(--text-faint)">→ {{ m['receiver'] }}</span>
+        {% endif %}
+        <span class="thread-time" data-time="{{ m['time'] }}">{{ m['time'] }}</span>
+      </div>
+
+      <div class="thread-body">{{ m['message'] }}</div>
+
+      {% if m['attachment'] %}
+      <div class="attachment-badge" style="margin-left:0;margin-top:10px;">📎 {{ m['attachment'] }}</div>
+      {% endif %}
+
+      <div class="mail-actions">
+        <a href="#" class="reply-toggle-btn" data-mail-id="{{ m['id'] }}"
+           style="color:var(--accent);font-size:13px;font-weight:600;">↩ Reply</a>
+        <a href="/delete/{{ m['id'] }}" class="delete"
+           onclick="return confirm('Delete this message?')">🗑</a>
+      </div>
+
+      <!-- Inline reply box -->
+      <div class="inline-reply" id="reply-box-{{ m['id'] }}">
+        <form class="inline-reply-form" data-mail-id="{{ m['id'] }}">
+          <textarea placeholder="Write your reply... ✍️"></textarea>
+          <div style="display:flex;gap:8px;">
+            <button type="submit" class="btn btn-primary btn-sm">Send 🚀</button>
+            <button type="button" class="btn btn-ghost btn-sm"
+                    onclick="document.getElementById('reply-box-{{ m['id']}}').classList.remove('open')">
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+    {% endfor %}
+    </div>
+
+  </div>
+</div>
+
+<button id="theme-toggle" class="theme-toggle">☀️</button>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

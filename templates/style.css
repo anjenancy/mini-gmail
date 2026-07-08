@@ -1,0 +1,406 @@
+/* 🔧 GLOBAL FIX */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+
+    background: linear-gradient(270deg, #667eea, #764ba2, #ff4b5c);
+    background-size: 600% 600%;
+    animation: gradientMove 10s ease infinite;
+}
+
+/* 🌈 Background animation */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 📦 Layout */
+.container {
+    display: flex;
+}
+
+/* 🔥 SIDEBAR (FIXED LEFT LIKE GMAIL) */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(12px);
+    padding: 20px;
+    color: white;
+
+    display: flex;
+    flex-direction: column;
+}
+
+/* Sidebar title */
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+/* Sidebar links */
+.sidebar a {
+    display: block;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    background: rgba(255,255,255,0.1);
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #ff4b5c;
+    transform: translateX(5px);
+}
+
+/* 📄 MAIN CONTENT (SHIFTED RIGHT) */
+.main {
+    margin-left: 240px;
+    width: calc(100% - 240px);
+    padding: 20px;
+}
+
+/* 🔝 Topbar */
+.topbar {
+    color: white;
+    font-size: 22px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* 💎 Card */
+.card {
+    width: 100%;
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    backdrop-filter: blur(10px);
+}
+
+/* 🔍 Search box */
+.search-box form {
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+}
+
+.search-box button {
+    padding: 10px 15px;
+    border-radius: 8px;
+    background: #ff4b5c;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* 📬 Mail */
+.mail {
+    background: rgba(255,255,255,0.2);
+    padding: 15px;
+    margin: 12px 0;
+    border-radius: 10px;
+    color: white;
+}
+
+/* ✨ Sent mail */
+.mail.sent-mail {
+    background: linear-gradient(135deg, #ff4b5c, #ff7a7a);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.mail.sent-mail:hover {
+    transform: scale(1.03);
+}
+
+/* 🏷 Labels */
+.label {
+    font-weight: bold;
+    color: white;
+}
+
+/* ✍ Inputs */
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Focus */
+input:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 8px rgba(255,75,92,0.8);
+}
+
+/* Textarea */
+textarea {
+    height: 120px;
+}
+
+/* 🔘 BUTTON (UPDATED) */
+button {
+    background: #ff4b5c;
+    color: white;
+
+    padding: 14px 20px;      /* bigger size */
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 16px;         /* bigger text */
+    font-weight: bold;       /* bold */
+    text-transform: uppercase; /* CAPS */
+
+    letter-spacing: 1px;     /* spacing for style */
+    transition: 0.3s;
+}
+
+/* Hover effect */
+button:hover {
+    background: #e63b4a;
+    transform: scale(1.05);
+}
+
+/* Click effect */
+button:active {
+    transform: scale(0.95);
+}
+
+button:hover {
+    background: #e63b4a;
+}
+
+/* ⚠ Flash */
+.flash {
+    text-align: center;
+    color: yellow;
+    font-weight: bold;
+}
+
+/* 📭 Empty */
+.empty-msg {
+    text-align: center;
+    font-style: italic;
+}
+
+/* 🔗 Register */
+.register-btn {
+    display: block;
+    margin-top: 10px;
+    text-align: center;
+    background: #222;
+    color: white;
+    padding: 8px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+/* 🔐 Auth box */
+.auth-box {
+    width: 350px;
+    margin: 100px auto;
+}
+
+/* ✨ Floating emoji */
+.emoji {
+    position: fixed;
+    bottom: -50px;
+    font-size: 24px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* 🗑 Delete */
+.delete-btn {
+    display: inline-block;
+    margin-top: 8px;
+    color: #ffdddd;
+}
+/* 🔥 TOPBAR STYLING */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Inbox title */
+.topbar .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+/* Username */
+.topbar .user {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: #ffdede;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+.topbar .title{
+    text-shadow:0 0 10px rgba(25,25,25,0.5);
+}
+/* Clickable user profile */
+.topbar .user {
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    color: #ffdede;
+    background: rgba(255,255,255,0.15);
+    padding: 6px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.topbar .user:hover {
+    background: #ff4b5c;
+    color: white;
+    transform: scale(1.05);
+}
+.topbar .user:active {
+    transform: scale(0.95);
+}
+/* 🔥 FIX placeholder visibility */
+::placeholder {
+    color: #000000;          /* black color */
+    opacity: 0.7;            /* slight fade */
+    font-style: italic;      /* italic style */
+}
+
+/* For better browser support */
+::-webkit-input-placeholder {
+    color: #000000;
+    opacity: 0.7;
+    font-style: italic;
+}
+
+:-ms-input-placeholder {
+    color: #000000;
+    font-style: italic;
+}
+/* Header row (TO + time) */
+.mail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* TO text */
+.mail-header .to {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+/* Time on right */
+.mail-header .time {
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* Space between sections */
+.gap {
+    height: 10px;
+}
+
+/* Message styling */
+.message p {
+    margin-top: 5px;
+}
+.mail-header {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 5px;
+}
+.profile-card textarea {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.profile-card button {
+    margin-top: 10px;
+}
+/* BIO inline layout */
+.bio-form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+/* BIO input */
+.bio-form input {
+    flex: 1;
+}
+
+/* Small save button */
+.bio-form button {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+/* 🔥 PROFILE ROW (ALL SAME STYLE) */
+.profile-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+/* Label (USERNAME, BIO, INBOX, SENT) */
+.profile-row .label {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    min-width: 110px;
+}
+
+/* Value text */
+.profile-row .value {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #ffdede;
+}
+
+/* BIO input */
+.profile-row input {
+    flex: 1;
+    padding: 8px;
+}
+
+/* Save button small */
+.profile-row button {
+    padding: 6px 10px;
+    font-size: 13px;
+}

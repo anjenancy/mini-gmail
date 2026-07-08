@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Profile — Mini Gmail</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div id="flash-container" class="flash-container">
+{% for msg in get_flashed_messages() %}
+<div class="flash">{{ msg }}</div>
+{% endfor %}
+</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <div class="sidebar-logo">📧 <span>Mini Gmail</span></div>
+    <a href="/inbox">📥 Inbox</a>
+    <a href="/starred">⭐ Starred</a>
+    <a href="/send">✉️ Compose</a>
+    <a href="/sent">📤 Sent</a>
+    <div class="sidebar-section">Account</div>
+    <a href="/profile" class="active">👤 Profile</a>
+    <a href="/logout">🚪 Logout</a>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <button class="hamburger" onclick="toggleSidebar()">☰</button>
+        <span class="title">👤 Profile</span>
+      </div>
+    </div>
+
+    <!-- Profile Hero -->
+    <div class="profile-hero">
+      <div class="profile-avatar-lg">{{ user[0]|upper }}</div>
+      <div class="profile-info">
+        <h2>{{ user }}</h2>
+        <p>{{ bio or 'No bio yet — tell us about yourself ✨' }}</p>
+      </div>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <a href="/inbox" class="stat-card">
+        <div class="stat-icon">📥</div>
+        <div class="stat-value">{{ inbox_count }}</div>
+        <div class="stat-label">Received</div>
+      </a>
+      <a href="/sent" class="stat-card">
+        <div class="stat-icon">📤</div>
+        <div class="stat-value">{{ sent_count }}</div>
+        <div class="stat-label">Sent</div>
+      </a>
+      <a href="/starred" class="stat-card">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-value">{{ starred_count }}</div>
+        <div class="stat-label">Starred</div>
+      </a>
+      <div class="stat-card">
+        <div class="stat-icon">🔔</div>
+        <div class="stat-value">{{ unread_count }}</div>
+        <div class="stat-label">Unread</div>
+      </div>
+    </div>
+
+    <!-- Bio Edit -->
+    <div class="card" style="margin-bottom:16px;">
+      <div style="font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-faint);margin-bottom:12px;">Edit Bio</div>
+      <form method="POST">
+        <div style="display:flex;gap:10px;align-items:center;">
+          <input type="text" name="bio" value="{{ bio or '' }}"
+                 placeholder="Write something about yourself... ✨"
+                 style="flex:1;margin:0;">
+          <button type="submit" class="btn btn-primary btn-sm">Save</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Activity Chart -->
+    <div class="card">
+      <div class="activity-section">
+        <h3>📈 Activity — Last 7 Days</h3>
+
+        <div class="activity-chart">
+          {% for day in activity %}
+          <div class="activity-bar" data-count="{{ day['count'] }}" style="height:4%"></div>
+          {% endfor %}
+        </div>
+
+        <div class="activity-labels">
+          {% for day in activity %}
+          <span>{{ day['day'] }}</span>
+          {% endfor %}
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<button id="theme-toggle" class="theme-toggle">☀️</button>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
